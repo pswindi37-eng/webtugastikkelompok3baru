@@ -1,0 +1,6 @@
+{
+  "name": "Ekonomi Kita — Media Pembelajaran Ekonomi",
+  "description": "Platform media pembelajaran interaktif Masalah Pokok Ekonomi & Sistem Ekonomi dengan 110 soal kuis acak, simulasi interaktif, dan manajemen bank soal CRUD lengkap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

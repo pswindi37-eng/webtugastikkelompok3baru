@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-navy-950: #051633;
+  --color-navy-900: #071f44;
+  --color-navy-800: #0c2e61;
+  --color-navy-700: #12407f;
+  --color-azure-600: #1458aa;
+  --color-azure-500: #1c76dc;
+  --color-cyan-glow: #38e8ff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #061c3d;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(28, 118, 220, 0.35), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 95% 15%, rgba(14, 165, 233, 0.2), transparent 60%),
+      linear-gradient(rgba(148, 210, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 210, 255, 0.045) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+/* Smooth subtle float for hero SVG chart elements */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatSlower {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-slower {
+  animation: floatSlower 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-slower {
+    animation: none;
+  }
+}
+
+/* Hero CTA cyan glow */
+.btn-cyan-glow {
+  background: linear-gradient(135deg, #5ef2ff 0%, #24d9f7 100%);
+  box-shadow: 0 8px 26px rgba(36, 217, 247, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.btn-cyan-glow:hover {
+  background: linear-gradient(135deg, #7df6ff 0%, #3ce3ff 100%);
+  box-shadow: 0 10px 30px rgba(36, 217, 247, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Subtle custom scrollbars for panels and modals */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 22, 51, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 179, 242, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 232, 255, 0.55);
+}
+
+/* Clean tabular numerals */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
